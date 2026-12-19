@@ -1,0 +1,1045 @@
+  <!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Regalo de Navidad — Omar Courtz</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: Inter & Playfair Display -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Playfair+Display:ital,wght@0,600;0,700;1,400;1,600&display=swap" rel="stylesheet" />
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+            serif: ['Playfair Display', 'serif'],
+          },
+          colors: {
+            deep: '#03050d',
+            electric: '#1a3cff',
+            neonGreen: '#10f5a0',
+            neonPink: '#ff4fa3',
+            goldAccent: '#fbbf24',
+          }
+        }
+      }
+    }
+  </script>
+
+  <style>
+    /* =====================================================================
+       BASE THEME & BACKGROUND (omar.jpg + electric blue & deep black overlay)
+       ===================================================================== */
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      background-color: #03050d;
+      background-image:
+        radial-gradient(circle at 20% 18%, rgba(26, 60, 255, 0.38) 0%, transparent 48%),
+        radial-gradient(circle at 82% 24%, rgba(255, 79, 163, 0.22) 0%, transparent 45%),
+        radial-gradient(circle at 18% 82%, rgba(16, 245, 160, 0.20) 0%, transparent 45%),
+        radial-gradient(circle at 50% 50%, rgba(3, 5, 13, 0.62) 0%, rgba(3, 5, 13, 0.88) 100%),
+        url('omar.jpg');
+      background-size: cover;
+      background-position: center;
+      background-repeat: no-repeat;
+      background-attachment: fixed;
+      color: #f8fafc;
+      overflow-x: hidden;
+    }
+
+    /* Dark Glassmorphism Card */
+    .glass-card {
+      background: rgba(6, 10, 26, 0.72);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      border: 1.5px solid rgba(16, 245, 160, 0.32);
+      box-shadow:
+        0 25px 60px -15px rgba(0, 0, 0, 0.88),
+        0 0 36px rgba(26, 60, 255, 0.26),
+        0 0 22px rgba(255, 79, 163, 0.16),
+        inset 0 1px 0 rgba(255, 255, 255, 0.1);
+    }
+
+    .glass-card-pink {
+      border-color: rgba(255, 79, 163, 0.42);
+      box-shadow:
+        0 25px 60px -15px rgba(0, 0, 0, 0.9),
+        0 0 40px rgba(255, 79, 163, 0.25),
+        0 0 28px rgba(16, 245, 160, 0.18),
+        inset 0 1px 0 rgba(255, 255, 255, 0.1);
+    }
+
+    /* Neon Gradient Primary Button */
+    .btn-neon {
+      background: linear-gradient(135deg, #10f5a0 0%, #3b82f6 52%, #ff4fa3 100%);
+      color: #03050d;
+      font-weight: 800;
+      box-shadow:
+        0 0 26px rgba(16, 245, 160, 0.45),
+        0 0 44px rgba(255, 79, 163, 0.35);
+      transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.25s ease, filter 0.25s ease;
+    }
+    .btn-neon:hover {
+      transform: translateY(-2px) scale(1.03);
+      filter: brightness(1.08);
+      box-shadow:
+        0 0 34px rgba(16, 245, 160, 0.72),
+        0 0 60px rgba(255, 79, 163, 0.55);
+    }
+    .btn-neon:active {
+      transform: translateY(0) scale(0.98);
+    }
+
+    /* =====================================================================
+       ANIMATED GLOWING SVG FAIRIES (2 neon green, 2 neon pink)
+       ===================================================================== */
+    .fairy-layer {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 5;
+      overflow: hidden;
+    }
+
+    .fairy {
+      position: absolute;
+      width: 68px;
+      height: 68px;
+      opacity: 0.92;
+      will-change: transform;
+    }
+
+    .fairy-green {
+      filter: drop-shadow(0 0 10px rgba(16, 245, 160, 0.95)) drop-shadow(0 0 22px rgba(16, 245, 160, 0.55));
+    }
+
+    .fairy-pink {
+      filter: drop-shadow(0 0 10px rgba(255, 79, 163, 0.95)) drop-shadow(0 0 22px rgba(255, 79, 163, 0.55));
+    }
+
+    .fairy-1 { top: 10%; left: 6%; animation: floatPath1 11s ease-in-out infinite; }
+    .fairy-2 { top: 18%; right: 7%; animation: floatPath2 13s ease-in-out infinite; }
+    .fairy-3 { bottom: 16%; left: 9%; animation: floatPath3 12s ease-in-out infinite; }
+    .fairy-4 { bottom: 12%; right: 8%; animation: floatPath4 10.5s ease-in-out infinite; }
+
+    @media (max-width: 640px) {
+      .fairy {
+        width: 48px;
+        height: 48px;
+        opacity: 0.85;
+      }
+    }
+
+    @keyframes floatPath1 {
+      0%, 100% { transform: translate(0px, 0px) rotate(-6deg); }
+      25% { transform: translate(22px, -18px) rotate(6deg); }
+      50% { transform: translate(12px, 16px) rotate(-4deg); }
+      75% { transform: translate(-16px, -10px) rotate(8deg); }
+    }
+    @keyframes floatPath2 {
+      0%, 100% { transform: translate(0px, 0px) rotate(8deg) scaleX(-1); }
+      30% { transform: translate(-26px, 20px) rotate(-5deg) scaleX(-1); }
+      60% { transform: translate(-8px, -18px) rotate(10deg) scaleX(-1); }
+      85% { transform: translate(18px, 10px) rotate(-3deg) scaleX(-1); }
+    }
+    @keyframes floatPath3 {
+      0%, 100% { transform: translate(0px, 0px) rotate(5deg); }
+      33% { transform: translate(28px, -22px) rotate(-8deg); }
+      66% { transform: translate(-12px, -12px) rotate(7deg); }
+    }
+    @keyframes floatPath4 {
+      0%, 100% { transform: translate(0px, 0px) rotate(-7deg) scaleX(-1); }
+      25% { transform: translate(-20px, -24px) rotate(6deg) scaleX(-1); }
+      55% { transform: translate(16px, -8px) rotate(-9deg) scaleX(-1); }
+      80% { transform: translate(-10px, 16px) rotate(5deg) scaleX(-1); }
+    }
+
+    /* Wing Flutter Animation */
+    .wing-left {
+      transform-origin: 50% 45%;
+      animation: flutterLeft 0.24s ease-in-out infinite alternate;
+    }
+    .wing-right {
+      transform-origin: 50% 45%;
+      animation: flutterRight 0.24s ease-in-out infinite alternate;
+    }
+    @keyframes flutterLeft {
+      0% { transform: rotate(0deg) scaleX(1); }
+      100% { transform: rotate(-18deg) scaleX(0.76); }
+    }
+    @keyframes flutterRight {
+      0% { transform: rotate(0deg) scaleX(1); }
+      100% { transform: rotate(18deg) scaleX(0.76); }
+    }
+
+    /* =====================================================================
+       CANVAS LAYERS (Fairy Dust & Confetti)
+       ===================================================================== */
+    #fairyDustCanvas {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 2;
+    }
+
+    #confettiCanvas {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 60;
+    }
+
+    /* =====================================================================
+       SCREEN TRANSITIONS
+       ===================================================================== */
+    .screen {
+      transition: opacity 0.55s ease, transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .screen-hidden {
+      opacity: 0;
+      transform: translateY(20px) scale(0.96);
+      pointer-events: none;
+    }
+
+    @keyframes floatSlow {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-6px); }
+    }
+    .float-slow {
+      animation: floatSlow 4s ease-in-out infinite;
+    }
+
+    /* Error shake for wrong password */
+    @keyframes shake {
+      0%, 100% { transform: translateX(0); }
+      20%, 60% { transform: translateX(-8px); }
+      40%, 80% { transform: translateX(8px); }
+    }
+    .shake {
+      animation: shake 0.38s ease;
+    }
+
+    /* =====================================================================
+       HOLOGRAPHIC DIGITAL CONCERT TICKET
+       ===================================================================== */
+    .ticket-wrapper {
+      perspective: 1200px;
+    }
+    .ticket {
+      position: relative;
+      background: linear-gradient(135deg, rgba(6, 12, 34, 0.94) 0%, rgba(16, 8, 36, 0.95) 50%, rgba(4, 18, 28, 0.94) 100%);
+      border: 1.5px solid rgba(16, 245, 160, 0.58);
+      box-shadow:
+        0 30px 65px -15px rgba(0, 0, 0, 0.92),
+        0 0 42px rgba(16, 245, 160, 0.25),
+        0 0 36px rgba(255, 79, 163, 0.25),
+        inset 0 1px 0 rgba(255, 255, 255, 0.14);
+      transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.35s ease;
+      overflow: hidden;
+    }
+    .ticket:hover {
+      transform: translateY(-5px) rotateX(2.5deg) rotateY(-1.5deg);
+      box-shadow:
+        0 38px 75px -12px rgba(0, 0, 0, 0.96),
+        0 0 58px rgba(255, 79, 163, 0.42),
+        0 0 44px rgba(16, 245, 160, 0.38);
+    }
+
+    /* Holographic Shimmer Sweep */
+    .ticket::before {
+      content: "";
+      position: absolute;
+      inset: -100%;
+      background: linear-gradient(
+        118deg,
+        transparent 34%,
+        rgba(16, 245, 160, 0.16) 44%,
+        rgba(255, 255, 255, 0.14) 50%,
+        rgba(255, 79, 163, 0.18) 55%,
+        rgba(26, 60, 255, 0.18) 61%,
+        transparent 70%
+      );
+      transform: translateX(-35%) rotate(12deg);
+      pointer-events: none;
+      animation: shimmerSweep 5.5s infinite linear;
+      z-index: 2;
+    }
+    @keyframes shimmerSweep {
+      0% { transform: translateX(-48%) rotate(12deg); }
+      100% { transform: translateX(48%) rotate(12deg); }
+    }
+
+    /* Perforated Side Notches */
+    .notch {
+      position: absolute;
+      width: 28px;
+      height: 28px;
+      border-radius: 9999px;
+      background-color: #03050d;
+      border: 1.5px solid rgba(255, 79, 163, 0.55);
+      z-index: 12;
+    }
+    @media (min-width: 768px) {
+      .ticket-stub {
+        border-left: 2px dashed rgba(16, 245, 160, 0.45);
+      }
+      .notch-a { top: -15px; left: -15px; }
+      .notch-b { bottom: -15px; left: -15px; }
+    }
+    @media (max-width: 767px) {
+      .ticket-stub {
+        border-top: 2px dashed rgba(16, 245, 160, 0.45);
+      }
+      .notch-a { top: -15px; left: -15px; }
+      .notch-b { top: -15px; right: -15px; }
+    }
+
+    /* Custom Audio Range Slider */
+    input[type="range"].custom-slider {
+      -webkit-appearance: none;
+      appearance: none;
+      background: rgba(255, 255, 255, 0.16);
+      height: 6px;
+      border-radius: 999px;
+      cursor: pointer;
+    }
+    input[type="range"].custom-slider::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 14px;
+      height: 14px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, #10f5a0, #ff4fa3);
+      box-shadow: 0 0 10px rgba(16, 245, 160, 0.9);
+    }
+
+    /* Equalizer Bars */
+    .eq-bar {
+      width: 3px;
+      border-radius: 999px;
+      background: linear-gradient(to top, #10f5a0, #ff4fa3);
+      animation: eqBounce 0.85s infinite ease-in-out alternate;
+    }
+    .eq-bar:nth-child(2) { animation-delay: 0.2s; }
+    .eq-bar:nth-child(3) { animation-delay: 0.4s; }
+    .eq-bar.paused {
+      animation: none;
+      height: 4px !important;
+    }
+    @keyframes eqBounce {
+      0% { height: 4px; }
+      100% { height: 18px; }
+    }
+  </style>
+</head>
+<body class="font-sans antialiased selection:bg-neonPink/40 selection:text-white">
+
+  <!-- Background Twinkling Fairy Dust Canvas -->
+  <canvas id="fairyDustCanvas"></canvas>
+
+  <!-- 4 Animated Glowing SVG Fairies (2 Neon Green, 2 Neon Pink) -->
+  <div class="fairy-layer" aria-hidden="true">
+    <!-- Fairy 1: Neon Green (Top Left) -->
+    <svg class="fairy fairy-green fairy-1" viewBox="0 0 100 100" fill="none">
+      <g class="wing-left">
+        <path d="M48 44 C26 22, 6 24, 14 44 C18 52, 34 50, 48 46 Z" fill="#10f5a0" fill-opacity="0.45" stroke="#10f5a0" stroke-width="1.6"/>
+        <path d="M47 49 C32 54, 18 68, 28 76 C36 80, 44 64, 48 52 Z" fill="#10f5a0" fill-opacity="0.32" stroke="#10f5a0" stroke-width="1.4"/>
+      </g>
+      <g class="wing-right">
+        <path d="M52 44 C74 22, 94 24, 86 44 C82 52, 66 50, 52 46 Z" fill="#10f5a0" fill-opacity="0.45" stroke="#10f5a0" stroke-width="1.6"/>
+        <path d="M53 49 C68 54, 82 68, 72 76 C64 80, 56 64, 52 52 Z" fill="#10f5a0" fill-opacity="0.32" stroke="#10f5a0" stroke-width="1.4"/>
+      </g>
+      <circle cx="50" cy="36" r="6" fill="#d1fae5"/>
+      <path d="M45 43 C45 40, 55 40, 55 43 L58 62 L42 62 Z" fill="#10f5a0"/>
+      <path d="M46 62 L44 74 M54 62 L56 74" stroke="#d1fae5" stroke-width="2" stroke-linecap="round"/>
+      <circle cx="50" cy="50" r="10" fill="#10f5a0" fill-opacity="0.22"/>
+    </svg>
+
+    <!-- Fairy 2: Neon Pink (Top Right) -->
+    <svg class="fairy fairy-pink fairy-2" viewBox="0 0 100 100" fill="none">
+      <g class="wing-left">
+        <path d="M48 44 C26 22, 6 24, 14 44 C18 52, 34 50, 48 46 Z" fill="#ff4fa3" fill-opacity="0.45" stroke="#ff4fa3" stroke-width="1.6"/>
+        <path d="M47 49 C32 54, 18 68, 28 76 C36 80, 44 64, 48 52 Z" fill="#ff4fa3" fill-opacity="0.32" stroke="#ff4fa3" stroke-width="1.4"/>
+      </g>
+      <g class="wing-right">
+        <path d="M52 44 C74 22, 94 24, 86 44 C82 52, 66 50, 52 46 Z" fill="#ff4fa3" fill-opacity="0.45" stroke="#ff4fa3" stroke-width="1.6"/>
+        <path d="M53 49 C68 54, 82 68, 72 76 C64 80, 56 64, 52 52 Z" fill="#ff4fa3" fill-opacity="0.32" stroke="#ff4fa3" stroke-width="1.4"/>
+      </g>
+      <circle cx="50" cy="36" r="6" fill="#fce7f3"/>
+      <path d="M45 43 C45 40, 55 40, 55 43 L58 62 L42 62 Z" fill="#ff4fa3"/>
+      <path d="M46 62 L44 74 M54 62 L56 74" stroke="#fce7f3" stroke-width="2" stroke-linecap="round"/>
+      <circle cx="50" cy="50" r="10" fill="#ff4fa3" fill-opacity="0.22"/>
+    </svg>
+
+    <!-- Fairy 3: Neon Pink (Bottom Left) -->
+    <svg class="fairy fairy-pink fairy-3" viewBox="0 0 100 100" fill="none">
+      <g class="wing-left">
+        <path d="M48 44 C26 22, 6 24, 14 44 C18 52, 34 50, 48 46 Z" fill="#ff4fa3" fill-opacity="0.45" stroke="#ff4fa3" stroke-width="1.6"/>
+        <path d="M47 49 C32 54, 18 68, 28 76 C36 80, 44 64, 48 52 Z" fill="#ff4fa3" fill-opacity="0.32" stroke="#ff4fa3" stroke-width="1.4"/>
+      </g>
+      <g class="wing-right">
+        <path d="M52 44 C74 22, 94 24, 86 44 C82 52, 66 50, 52 46 Z" fill="#ff4fa3" fill-opacity="0.45" stroke="#ff4fa3" stroke-width="1.6"/>
+        <path d="M53 49 C68 54, 82 68, 72 76 C64 80, 56 64, 52 52 Z" fill="#ff4fa3" fill-opacity="0.32" stroke="#ff4fa3" stroke-width="1.4"/>
+      </g>
+      <circle cx="50" cy="36" r="6" fill="#fce7f3"/>
+      <path d="M45 43 C45 40, 55 40, 55 43 L58 62 L42 62 Z" fill="#ff4fa3"/>
+      <path d="M46 62 L44 74 M54 62 L56 74" stroke="#fce7f3" stroke-width="2" stroke-linecap="round"/>
+      <circle cx="50" cy="50" r="10" fill="#ff4fa3" fill-opacity="0.22"/>
+    </svg>
+
+    <!-- Fairy 4: Neon Green (Bottom Right) -->
+    <svg class="fairy fairy-green fairy-4" viewBox="0 0 100 100" fill="none">
+      <g class="wing-left">
+        <path d="M48 44 C26 22, 6 24, 14 44 C18 52, 34 50, 48 46 Z" fill="#10f5a0" fill-opacity="0.45" stroke="#10f5a0" stroke-width="1.6"/>
+        <path d="M47 49 C32 54, 18 68, 28 76 C36 80, 44 64, 48 52 Z" fill="#10f5a0" fill-opacity="0.32" stroke="#10f5a0" stroke-width="1.4"/>
+      </g>
+      <g class="wing-right">
+        <path d="M52 44 C74 22, 94 24, 86 44 C82 52, 66 50, 52 46 Z" fill="#10f5a0" fill-opacity="0.45" stroke="#10f5a0" stroke-width="1.6"/>
+        <path d="M53 49 C68 54, 82 68, 72 76 C64 80, 56 64, 52 52 Z" fill="#10f5a0" fill-opacity="0.32" stroke="#10f5a0" stroke-width="1.4"/>
+      </g>
+      <circle cx="50" cy="36" r="6" fill="#d1fae5"/>
+      <path d="M45 43 C45 40, 55 40, 55 43 L58 62 L42 62 Z" fill="#10f5a0"/>
+      <path d="M46 62 L44 74 M54 62 L56 74" stroke="#d1fae5" stroke-width="2" stroke-linecap="round"/>
+      <circle cx="50" cy="50" r="10" fill="#10f5a0" fill-opacity="0.22"/>
+    </svg>
+  </div>
+
+  <!-- Foreground Confetti Explosion Canvas -->
+  <canvas id="confettiCanvas"></canvas>
+
+  <!-- =====================================================================
+       SCREEN 1: PASSWORD OVERLAY (blocks everything else on load)
+       ===================================================================== -->
+  <div id="passwordScreen" class="screen fixed inset-0 z-50 flex items-center justify-center p-4 bg-[#03050d]/85 backdrop-blur-md">
+    <div id="passwordCard" class="glass-card glass-card-pink rounded-3xl p-8 sm:p-10 max-w-sm w-full text-center relative overflow-hidden">
+      <!-- Ambient Corner Glows -->
+      <div class="absolute -top-14 -left-14 w-36 h-36 bg-neonGreen/25 rounded-full blur-3xl pointer-events-none"></div>
+      <div class="absolute -bottom-14 -right-14 w-36 h-36 bg-neonPink/25 rounded-full blur-3xl pointer-events-none"></div>
+
+      <!-- Lock Icon -->
+      <div class="relative z-10 w-16 h-16 mx-auto mb-5 rounded-2xl bg-gradient-to-br from-neonGreen/20 to-neonPink/20 border border-neonGreen/45 flex items-center justify-center shadow-lg shadow-neonPink/20">
+        <svg class="w-8 h-8 text-neonGreen" fill="none" stroke="currentColor" stroke-width="1.9" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M16.5 10.5V6.75a4.5 4.5 0 10-9 0v3.75m-.75 11.25h10.5a2.25 2.25 0 002.25-2.25v-6.75a2.25 2.25 0 00-2.25-2.25H6.75a2.25 2.25 0 00-2.25 2.25v6.75a2.25 2.25 0 002.25 2.25z" />
+        </svg>
+      </div>
+
+      <h1 class="relative z-10 text-2xl sm:text-3xl font-extrabold text-transparent bg-clip-text bg-gradient-to-r from-neonGreen via-white to-neonPink mb-2">
+        Inserte contraseña
+      </h1>
+      <p class="relative z-10 text-sm text-gray-300 mb-6">
+        Pista: <span class="text-neonGreen font-medium">una sola palabra y única</span>
+      </p>
+
+      <div class="relative z-10 space-y-3">
+        <input
+          id="passwordInput"
+          type="text"
+          autocomplete="off"
+          placeholder="Escribí la palabra..."
+          class="w-full px-4 py-3.5 rounded-2xl bg-black/50 border border-white/20 text-white text-center text-base placeholder-gray-400 focus:outline-none focus:border-neonPink focus:ring-2 focus:ring-neonPink/40 transition-all"
+        />
+        <button id="passwordBtn" class="btn-neon w-full py-3.5 rounded-2xl text-base tracking-wide cursor-pointer">
+          Entrar
+        </button>
+      </div>
+
+      <p id="passwordError" class="relative z-10 text-sm text-neonPink font-medium mt-4 min-h-[20px]"></p>
+    </div>
+  </div>
+
+  <!-- =====================================================================
+       SCREEN 2: INITIAL MODAL / ALERT ("¿Qué vas a hacer el 16 de abril?")
+       ===================================================================== -->
+  <div id="alertScreen" class="screen screen-hidden hidden fixed inset-0 z-40 flex items-center justify-center p-4 bg-[#03050d]/70 backdrop-blur-sm">
+    <div class="glass-card rounded-3xl p-8 sm:p-10 max-w-md w-full text-center relative overflow-hidden float-slow">
+      <div class="absolute -top-16 left-1/2 -translate-x-1/2 w-52 h-52 bg-electric/30 rounded-full blur-3xl pointer-events-none"></div>
+
+      <div class="relative z-10 w-16 h-16 mx-auto mb-5 rounded-2xl bg-gradient-to-br from-electric/35 to-neonPink/30 border border-neonPink/50 flex items-center justify-center shadow-lg">
+        <svg class="w-8 h-8 text-goldAccent" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M21 11.25v8.25a1.5 1.5 0 01-1.5 1.5H5.25a1.5 1.5 0 01-1.5-1.5v-8.25M12 4.875A2.625 2.625 0 109.375 7.5H12m0-2.625V7.5m0-2.625A2.625 2.625 0 1114.625 7.5H12m0 0V21m-8.625-9.75h18c.621 0 1.125-.504 1.125-1.125v-1.5c0-.621-.504-1.125-1.125-1.125h-18c-.621 0-1.125.504-1.125 1.125v1.5c0 .621.504 1.125 1.125 1.125z" />
+        </svg>
+      </div>
+
+      <p class="relative z-10 text-xs uppercase tracking-[0.28em] text-neonGreen font-semibold mb-3">
+        Regalo de Navidad
+      </p>
+
+      <h2 class="relative z-10 font-serif text-3xl sm:text-4xl font-bold text-white leading-tight mb-4">
+        ¿Qué vas a hacer el 16 de abril?
+      </h2>
+
+      <p class="relative z-10 text-sm sm:text-base text-gray-200/90 mb-8">
+        Tengo algo muy especial para vos...
+      </p>
+
+      <button id="discoverBtn" class="relative z-10 btn-neon w-full py-3.5 px-6 rounded-2xl text-base tracking-wide cursor-pointer">
+        Descubrir
+      </button>
+    </div>
+  </div>
+
+  <!-- =====================================================================
+       MAIN CONTENT CONTAINER (SCREENS 3 & 4)
+       ===================================================================== -->
+  <main class="relative z-10 w-full max-w-4xl mx-auto px-4 py-10 sm:py-14 flex flex-col items-center justify-center min-h-screen">
+
+    <!-- =================================================================
+         SCREEN 3: DEDICATION PRESENTATION
+         ================================================================= -->
+    <section id="dedicationScreen" class="screen screen-hidden hidden w-full max-w-2xl">
+      <div class="glass-card glass-card-pink rounded-3xl p-7 sm:p-11 relative overflow-hidden">
+        <div class="absolute -top-20 -right-20 w-60 h-60 bg-neonPink/20 rounded-full blur-3xl pointer-events-none"></div>
+        <div class="absolute -bottom-20 -left-20 w-60 h-60 bg-neonGreen/18 rounded-full blur-3xl pointer-events-none"></div>
+
+        <!-- Header -->
+        <div class="relative z-10 flex items-center justify-center gap-3 mb-6">
+          <span class="h-[1px] w-10 bg-gradient-to-r from-transparent to-neonGreen"></span>
+          <span class="text-xs uppercase tracking-[0.28em] text-neonGreen font-bold">Para Vicky</span>
+          <span class="h-[1px] w-10 bg-gradient-to-l from-transparent to-neonPink"></span>
+        </div>
+
+        <!-- Exact Dedication Text -->
+        <p class="relative z-10 font-serif italic text-lg sm:text-xl leading-relaxed sm:leading-[1.85] text-gray-100 text-center">
+          “Vicky, desde lo mas intimo de mi corazón, quiero hacerte entrega de este regalo para vos, te lo mereces vos y nadie mas que vos, por la extraordinaria mujer que fuiste conmigo tengo muchos deseos y emociones por este regalo, desde ese ultimo show no me olvido lo feliz y alegre que estabas por ver a Omar de nuevo, por eso pensé en vos y decidí tener este gesto con vos, porque en el fondo te sigo abrazando con el alma y amando. y como dice Omar en “En su nota” (una canción sobre soltarse y disfrutar la noche a tu manera): “vístete, escótate, píntate como tú quieras”. Acá esta tu entrada para verlo en vivo.”
+        </p>
+
+        <!-- Glowing Heart Divider -->
+        <div class="relative z-10 flex items-center justify-center my-8 text-neonPink drop-shadow-[0_0_12px_rgba(255,79,163,0.9)]">
+          <svg class="w-6 h-6" fill="currentColor" viewBox="0 0 24 24">
+            <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/>
+          </svg>
+        </div>
+
+        <!-- CTA Button -->
+        <div class="relative z-10 flex justify-center">
+          <button id="revealGiftBtn" class="btn-neon py-4 px-10 rounded-full text-base sm:text-lg tracking-wide flex items-center gap-3 cursor-pointer">
+            <span>Obtener regalo</span>
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.3" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M21 11.25v8.25a1.5 1.5 0 01-1.5 1.5H5.25a1.5 1.5 0 01-1.5-1.5v-8.25M12 4.875A2.625 2.625 0 109.375 7.5H12m0-2.625V7.5m0-2.625A2.625 2.625 0 1114.625 7.5H12m0 0V21m-8.625-9.75h18c.621 0 1.125-.504 1.125-1.125v-1.5c0-.621-.504-1.125-1.125-1.125h-18c-.621 0-1.125.504-1.125 1.125v1.5c0 .621.504 1.125 1.125 1.125z" />
+            </svg>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- =================================================================
+         SCREEN 4: GIFT REVEAL, CONCERT TICKET & AUDIO PLAYER
+         ================================================================= -->
+    <section id="revealScreen" class="screen screen-hidden hidden w-full flex flex-col items-center space-y-6">
+
+      <!-- Closing Message -->
+      <div class="glass-card rounded-2xl px-6 py-4 sm:px-8 sm:py-5 max-w-2xl w-full text-center border-neonGreen/40">
+        <p class="font-serif italic text-lg sm:text-xl text-transparent bg-clip-text bg-gradient-to-r from-neonGreen via-white to-neonPink font-semibold leading-relaxed">
+          “Te lo mereces por el corazón que tenes, feliz navidad, este es regalo de parte de ousi.”
+        </p>
+      </div>
+
+      <!-- HOLOGRAPHIC DIGITAL CONCERT TICKET -->
+      <div class="ticket-wrapper w-full max-w-3xl">
+        <div class="ticket rounded-3xl flex flex-col md:flex-row w-full">
+
+          <!-- Left Main Section -->
+          <div class="flex-1 p-6 sm:p-8 md:p-9 relative z-10 flex flex-col justify-between gap-6">
+            <div class="flex flex-wrap items-center justify-between gap-3">
+              <span class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-neonPink/20 border border-neonPink/50 text-pink-200 text-xs font-bold uppercase tracking-widest">
+                <span class="w-2 h-2 rounded-full bg-neonPink animate-pulse"></span>
+                REGALO DE NAVIDAD • ENTRADA VIP
+              </span>
+              <span class="text-xs font-semibold uppercase tracking-[0.22em] text-neonGreen">
+                Acceso Especial
+              </span>
+            </div>
+
+            <div class="space-y-1.5">
+              <p class="text-xs sm:text-sm uppercase tracking-[0.3em] text-blue-300 font-semibold">
+                En vivo • Una noche inolvidable
+              </p>
+              <h2 class="text-4xl sm:text-5xl md:text-6xl font-black tracking-tight text-transparent bg-clip-text bg-gradient-to-r from-neonGreen via-white to-neonPink drop-shadow">
+                OMAR COURTZ
+              </h2>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-4 border-t border-white/15">
+              <div>
+                <p class="text-[11px] uppercase tracking-widest text-gray-400">Fecha</p>
+                <p class="text-base sm:text-lg font-extrabold text-goldAccent mt-0.5">
+                  VIERNES 16 DE ABRIL DE 2027
+                </p>
+              </div>
+              <div>
+                <p class="text-[11px] uppercase tracking-widest text-gray-400">Titular</p>
+                <p class="text-base sm:text-lg font-bold text-white mt-0.5">Vicky <span class="text-neonPink font-normal text-sm">• De Ousi</span></p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Right Perforated Stub with Barcode SVG -->
+          <div class="ticket-stub relative md:w-52 p-6 flex flex-row md:flex-col items-center justify-between md:justify-center gap-4 bg-black/35 z-10">
+            <div class="notch notch-a"></div>
+            <div class="notch notch-b"></div>
+
+            <!-- Decorative Barcode SVG -->
+            <div class="bg-white/95 p-3 rounded-xl shadow-lg flex-shrink-0">
+              <svg class="w-28 h-14 md:w-32 md:h-16 text-[#03050d]" viewBox="0 0 120 50" fill="currentColor" aria-label="Código de barras decorativo">
+                <rect x="2" y="2" width="3" height="46"/>
+                <rect x="7" y="2" width="1.5" height="46"/>
+                <rect x="11" y="2" width="4" height="46"/>
+                <rect x="18" y="2" width="2" height="46"/>
+                <rect x="23" y="2" width="1.5" height="46"/>
+                <rect x="28" y="2" width="5" height="46"/>
+                <rect x="36" y="2" width="2" height="46"/>
+                <rect x="41" y="2" width="3" height="46"/>
+                <rect x="47" y="2" width="1.5" height="46"/>
+                <rect x="52" y="2" width="4" height="46"/>
+                <rect x="59" y="2" width="2" height="46"/>
+                <rect x="64" y="2" width="3" height="46"/>
+                <rect x="70" y="2" width="1.5" height="46"/>
+                <rect x="74" y="2" width="5" height="46"/>
+                <rect x="82" y="2" width="2" height="46"/>
+                <rect x="87" y="2" width="1.5" height="46"/>
+                <rect x="92" y="2" width="3.5" height="46"/>
+                <rect x="99" y="2" width="2" height="46"/>
+                <rect x="104" y="2" width="4" height="46"/>
+                <rect x="111" y="2" width="2" height="46"/>
+                <rect x="115" y="2" width="3" height="46"/>
+              </svg>
+            </div>
+
+            <div class="text-right md:text-center">
+              <p class="text-[11px] uppercase tracking-[0.24em] text-neonGreen font-bold">VIP 2027</p>
+              <p class="text-xs font-mono text-gray-300 tracking-widest mt-1">OC-1604-VICKY</p>
+            </div>
+          </div>
+
+        </div>
+      </div>
+
+      <!-- Replay Confetti Button -->
+      <div>
+        <button id="replayConfettiBtn" class="px-6 py-2.5 rounded-full bg-white/10 hover:bg-white/20 border border-neonPink/50 text-sm font-semibold text-white transition-all shadow-lg shadow-neonPink/20 cursor-pointer flex items-center gap-2">
+          🎉 Tirar más confeti
+        </button>
+      </div>
+
+      <!-- =================================================================
+           INTEGRATED AUDIO PLAYER ("MUSAÉLEVA" — 00:38 to 01:10 Loop)
+           ================================================================= -->
+      <div class="glass-card rounded-2xl p-4 sm:p-5 max-w-2xl w-full flex flex-col gap-3">
+        <audio id="bgMusic" src="MUSAELEVÁ.mp3" preload="metadata"></audio>
+
+        <div class="flex items-center justify-between gap-3 flex-wrap sm:flex-nowrap">
+          <div class="flex items-center gap-3.5 min-w-0">
+            <button id="playPauseBtn" aria-label="Reproducir o pausar" class="w-11 h-11 rounded-full bg-gradient-to-br from-neonGreen to-neonPink text-[#03050d] flex items-center justify-center flex-shrink-0 shadow-lg shadow-neonGreen/25 hover:scale-105 transition-transform cursor-pointer">
+              <svg id="playIcon" class="w-5 h-5 ml-0.5" fill="currentColor" viewBox="0 0 24 24">
+                <path d="M8 5v14l11-7z"/>
+              </svg>
+              <svg id="pauseIcon" class="w-5 h-5 hidden" fill="currentColor" viewBox="0 0 24 24">
+                <path d="M6 19h4V5H6v14zm8-14v14h4V5h-4z"/>
+              </svg>
+            </button>
+
+            <div class="min-w-0">
+              <div class="flex items-center gap-2">
+                <p class="text-sm font-bold text-white truncate">MUSAÉLEVA</p>
+                <div class="flex items-end gap-[2px] h-4" id="equalizer">
+                  <span class="eq-bar paused"></span>
+                  <span class="eq-bar paused"></span>
+                  <span class="eq-bar paused"></span>
+                </div>
+              </div>
+              <p class="text-xs text-neonGreen/90 truncate">Omar Courtz • Fragmento 00:38 - 01:10</p>
+            </div>
+          </div>
+
+          <!-- Local MP3 Fallback Picker -->
+          <label for="audioFileInput" class="cursor-pointer inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-white/10 hover:bg-white/20 border border-white/15 text-xs font-medium text-gray-200 transition-colors">
+            <svg class="w-3.5 h-3.5 text-neonGreen" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-8l-4-4m0 0L8 8m4-4v12" />
+            </svg>
+            <span>Cargar MP3</span>
+          </label>
+          <input id="audioFileInput" type="file" accept="audio/*" class="hidden" />
+        </div>
+
+        <!-- Segment Progress Bar (00:38 to 01:10) -->
+        <div class="flex items-center gap-3 pt-1">
+          <span id="currentTimeEl" class="text-[11px] font-mono text-gray-300 w-10 text-right">00:38</span>
+          <input id="progressBar" type="range" min="38" max="70" step="0.1" value="38" class="custom-slider flex-1" />
+          <span class="text-[11px] font-mono text-gray-300 w-10">01:10</span>
+        </div>
+
+        <p id="audioStatus" class="text-[11px] text-center text-gray-300/90 hidden"></p>
+      </div>
+
+    </section>
+
+  </main>
+
+  <script>
+    // =========================================================================
+    // CONFIGURACIÓN PRINCIPAL
+    // =========================================================================
+    const SECRET_WORD = "wachin";
+    const START_TIME_SECONDS = 38; // 00:38
+    const END_TIME_SECONDS = 70;   // 01:10
+
+    // Referencias de pantallas
+    const passwordScreen = document.getElementById('passwordScreen');
+    const passwordCard = document.getElementById('passwordCard');
+    const passwordInput = document.getElementById('passwordInput');
+    const passwordBtn = document.getElementById('passwordBtn');
+    const passwordError = document.getElementById('passwordError');
+
+    const alertScreen = document.getElementById('alertScreen');
+    const discoverBtn = document.getElementById('discoverBtn');
+
+    const dedicationScreen = document.getElementById('dedicationScreen');
+    const revealGiftBtn = document.getElementById('revealGiftBtn');
+
+    const revealScreen = document.getElementById('revealScreen');
+    const replayConfettiBtn = document.getElementById('replayConfettiBtn');
+
+    // Referencias de audio
+    const bgMusic = document.getElementById('bgMusic');
+    const playPauseBtn = document.getElementById('playPauseBtn');
+    const playIcon = document.getElementById('playIcon');
+    const pauseIcon = document.getElementById('pauseIcon');
+    const progressBar = document.getElementById('progressBar');
+    const currentTimeEl = document.getElementById('currentTimeEl');
+    const audioFileInput = document.getElementById('audioFileInput');
+    const audioStatus = document.getElementById('audioStatus');
+    const eqBars = document.querySelectorAll('.eq-bar');
+
+    bgMusic.volume = 0.85;
+
+    // Utilidad para transiciones suaves entre pantallas
+    function switchScreen(hideEl, showEl) {
+      hideEl.classList.add('screen-hidden');
+      setTimeout(() => {
+        hideEl.classList.add('hidden');
+        showEl.classList.remove('hidden');
+        void showEl.offsetWidth; // Forzar reflow
+        showEl.classList.remove('screen-hidden');
+      }, 420);
+    }
+
+    // =========================================================================
+    // SCREEN 1 -> SCREEN 2: VALIDACIÓN DE CONTRASEÑA
+    // =========================================================================
+    function checkPassword() {
+      const attempt = passwordInput.value.trim().toLowerCase();
+      if (attempt === SECRET_WORD) {
+        passwordError.textContent = '';
+        switchScreen(passwordScreen, alertScreen);
+      } else {
+        passwordError.textContent = 'Esa no es la palabra, intentá de nuevo.';
+        passwordInput.value = '';
+        passwordInput.focus();
+        passwordCard.classList.remove('shake');
+        void passwordCard.offsetWidth;
+        passwordCard.classList.add('shake');
+      }
+    }
+
+    passwordBtn.addEventListener('click', checkPassword);
+    passwordInput.addEventListener('keydown', (e) => {
+      if (e.key === 'Enter') checkPassword();
+    });
+
+    // =========================================================================
+    // SCREEN 2 -> SCREEN 3: "¿Qué vas a hacer el 16 de abril?"
+    // =========================================================================
+    discoverBtn.addEventListener('click', () => {
+      switchScreen(alertScreen, dedicationScreen);
+    });
+
+    // =========================================================================
+    // SCREEN 3 -> SCREEN 4: "Obtener regalo" (Confeti + Música + Entrada)
+    // =========================================================================
+    revealGiftBtn.addEventListener('click', () => {
+      switchScreen(dedicationScreen, revealScreen);
+      setTimeout(() => {
+        launchConfetti();
+        startMusicSegment();
+      }, 260);
+    });
+
+    replayConfettiBtn.addEventListener('click', () => {
+      launchConfetti();
+    });
+
+    // =========================================================================
+    // REPRODUCTOR DE AUDIO (Loop exacto 00:38 -> 01:10)
+    // =========================================================================
+    function formatMMSS(sec) {
+      const s = Math.max(0, Math.floor(sec));
+      const m = Math.floor(s / 60);
+      const r = s % 60;
+      return `${String(m).padStart(2, '0')}:${String(r).padStart(2, '0')}`;
+    }
+
+    function updatePlayState(isPlaying) {
+      if (isPlaying) {
+        playIcon.classList.add('hidden');
+        pauseIcon.classList.remove('hidden');
+        eqBars.forEach(b => b.classList.remove('paused'));
+      } else {
+        playIcon.classList.remove('hidden');
+        pauseIcon.classList.add('hidden');
+        eqBars.forEach(b => b.classList.add('paused'));
+      }
+    }
+
+    function showAudioStatus(msg) {
+      audioStatus.textContent = msg;
+      audioStatus.classList.remove('hidden');
+    }
+
+    function startMusicSegment() {
+      const playNow = () => {
+        try {
+          bgMusic.currentTime = START_TIME_SECONDS;
+        } catch (err) {
+          // Algunos navegadores requieren esperar loadedmetadata
+        }
+        const promise = bgMusic.play();
+        if (promise !== undefined) {
+          promise
+            .then(() => {
+              updatePlayState(true);
+              audioStatus.classList.add('hidden');
+            })
+            .catch(() => {
+              updatePlayState(false);
+              showAudioStatus('Tocá Play o usá "Cargar MP3" para escuchar MUSAÉLEVA.');
+            });
+        }
+      };
+
+      if (bgMusic.readyState >= 1) {
+        playNow();
+      } else {
+        bgMusic.load();
+        bgMusic.addEventListener('loadedmetadata', playNow, { once: true });
+        setTimeout(() => {
+          if (bgMusic.paused) {
+            showAudioStatus('Si no suena automáticamente, tocá Play o usá "Cargar MP3".');
+          }
+        }, 1200);
+      }
+    }
+
+    playPauseBtn.addEventListener('click', () => {
+      if (bgMusic.paused) {
+        if (bgMusic.currentTime < START_TIME_SECONDS || bgMusic.currentTime >= END_TIME_SECONDS) {
+          try { bgMusic.currentTime = START_TIME_SECONDS; } catch (e) {}
+        }
+        bgMusic.play()
+          .then(() => {
+            updatePlayState(true);
+            audioStatus.classList.add('hidden');
+          })
+          .catch(() => {
+            showAudioStatus('No se encontró "MUSAELEVÁ.mp3". Podés elegir un archivo con "Cargar MP3".');
+          });
+      } else {
+        bgMusic.pause();
+        updatePlayState(false);
+      }
+    });
+
+    // Loop perfecto entre 00:38 (38s) y 01:10 (70s)
+    bgMusic.addEventListener('timeupdate', () => {
+      const t = bgMusic.currentTime;
+      if (t >= END_TIME_SECONDS) {
+        bgMusic.currentTime = START_TIME_SECONDS;
+        if (bgMusic.paused) {
+          bgMusic.play().catch(() => {});
+        }
+      }
+      const clamped = Math.min(END_TIME_SECONDS, Math.max(START_TIME_SECONDS, t));
+      progressBar.value = clamped;
+      currentTimeEl.textContent = formatMMSS(clamped);
+    });
+
+    progressBar.addEventListener('input', () => {
+      const target = parseFloat(progressBar.value);
+      try {
+        bgMusic.currentTime = target;
+      } catch (e) {}
+      currentTimeEl.textContent = formatMMSS(target);
+    });
+
+    // Respaldo: cargar MP3 local
+    audioFileInput.addEventListener('change', (e) => {
+      const file = e.target.files[0];
+      if (!file) return;
+      bgMusic.src = URL.createObjectURL(file);
+      bgMusic.load();
+      bgMusic.addEventListener('loadedmetadata', () => {
+        if (bgMusic.duration > START_TIME_SECONDS) {
+          bgMusic.currentTime = START_TIME_SECONDS;
+        }
+        bgMusic.play()
+          .then(() => {
+            updatePlayState(true);
+            showAudioStatus(`Reproduciendo: ${file.name}`);
+          })
+          .catch(() => {
+            updatePlayState(false);
+            showAudioStatus(`Archivo cargado: ${file.name}. Tocá Play para escuchar.`);
+          });
+      }, { once: true });
+    });
+
+    // =========================================================================
+    // POLVO DE HADAS (Background Canvas)
+    // =========================================================================
+    const dustCanvas = document.getElementById('fairyDustCanvas');
+    const dCtx = dustCanvas.getContext('2d');
+    let dustParticles = [];
+
+    function resizeDust() {
+      dustCanvas.width = window.innerWidth;
+      dustCanvas.height = window.innerHeight;
+    }
+
+    function initDust() {
+      resizeDust();
+      const palette = ['16, 245, 160', '255, 79, 163', '255, 255, 255', '59, 130, 246'];
+      dustParticles = Array.from({ length: 65 }, () => ({
+        x: Math.random() * dustCanvas.width,
+        y: Math.random() * dustCanvas.height,
+        r: Math.random() * 2.2 + 0.6,
+        vx: (Math.random() - 0.5) * 0.35,
+        vy: -(Math.random() * 0.35 + 0.12),
+        alpha: Math.random() * 0.65 + 0.25,
+        twinkle: Math.random() * 0.02 + 0.008,
+        dir: Math.random() > 0.5 ? 1 : -1,
+        color: palette[Math.floor(Math.random() * palette.length)]
+      }));
+    }
+
+    function animateDust() {
+      dCtx.clearRect(0, 0, dustCanvas.width, dustCanvas.height);
+      dustParticles.forEach(p => {
+        p.x += p.vx;
+        p.y += p.vy;
+        p.alpha += p.twinkle * p.dir;
+        if (p.alpha >= 0.9 || p.alpha <= 0.15) p.dir *= -1;
+        if (p.y < -6) {
+          p.y = dustCanvas.height + 6;
+          p.x = Math.random() * dustCanvas.width;
+        }
+        if (p.x < -6) p.x = dustCanvas.width + 6;
+        if (p.x > dustCanvas.width + 6) p.x = -6;
+
+        dCtx.beginPath();
+        dCtx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+        dCtx.fillStyle = `rgba(${p.color}, ${p.alpha.toFixed(2)})`;
+        dCtx.fill();
+      });
+      requestAnimationFrame(animateDust);
+    }
+
+    // =========================================================================
+    // EXPLOSIÓN DE CONFETI (Foreground Canvas)
+    // =========================================================================
+    const confettiCanvas = document.getElementById('confettiCanvas');
+    const cCtx = confettiCanvas.getContext('2d');
+    let confetti = [];
+    let confettiRAF = null;
+
+    const CONFETTI_COLORS = ['#10f5a0', '#ff4fa3', '#3b82f6', '#fbbf24', '#ffffff'];
+
+    function resizeConfetti() {
+      confettiCanvas.width = window.innerWidth;
+      confettiCanvas.height = window.innerHeight;
+    }
+
+    function launchConfetti() {
+      resizeConfetti();
+      const count = window.innerWidth < 640 ? 120 : 190;
+      for (let i = 0; i < count; i++) {
+        const fromLeft = i % 3 === 0;
+        const fromRight = i % 3 === 1;
+        confetti.push({
+          x: fromLeft ? 0 : fromRight ? confettiCanvas.width : Math.random() * confettiCanvas.width,
+          y: fromLeft || fromRight ? confettiCanvas.height * 0.42 : -20,
+          w: Math.random() * 11 + 5,
+          h: Math.random() * 6 + 4,
+          vx: fromLeft ? Math.random() * 10 + 3 : fromRight ? -(Math.random() * 10 + 3) : (Math.random() - 0.5) * 7,
+          vy: fromLeft || fromRight ? -(Math.random() * 11 + 5) : Math.random() * 4 + 2,
+          gravity: 0.16 + Math.random() * 0.08,
+          rot: Math.random() * 360,
+          rotSpeed: (Math.random() - 0.5) * 14,
+          alpha: 1,
+          color: CONFETTI_COLORS[Math.floor(Math.random() * CONFETTI_COLORS.length)],
+          shape: Math.random() > 0.35 ? 'rect' : 'circle'
+        });
+      }
+      if (!confettiRAF) animateConfetti();
+    }
+
+    function animateConfetti() {
+      cCtx.clearRect(0, 0, confettiCanvas.width, confettiCanvas.height);
+      confetti.forEach(p => {
+        p.x += p.vx;
+        p.y += p.vy;
+        p.vy += p.gravity;
+        p.vx *= 0.99;
+        p.rot += p.rotSpeed;
+        if (p.y > confettiCanvas.height * 0.78) p.alpha -= 0.015;
+
+        cCtx.save();
+        cCtx.translate(p.x, p.y);
+        cCtx.rotate((p.rot * Math.PI) / 180);
+        cCtx.globalAlpha = Math.max(0, p.alpha);
+        cCtx.fillStyle = p.color;
+        if (p.shape === 'rect') {
+          cCtx.fillRect(-p.w / 2, -p.h / 2, p.w, p.h);
+        } else {
+          cCtx.beginPath();
+          cCtx.arc(0, 0, p.w / 2.2, 0, Math.PI * 2);
+          cCtx.fill();
+        }
+        cCtx.restore();
+      });
+
+      confetti = confetti.filter(p => p.alpha > 0 && p.y < confettiCanvas.height + 40);
+      if (confetti.length > 0) {
+        confettiRAF = requestAnimationFrame(animateConfetti);
+      } else {
+        confettiRAF = null;
+        cCtx.clearRect(0, 0, confettiCanvas.width, confettiCanvas.height);
+      }
+    }
+
+    window.addEventListener('resize', () => {
+      resizeDust();
+      resizeConfetti();
+    });
+
+    window.onload = function () {
+      initDust();
+      animateDust();
+      resizeConfetti();
+      passwordInput.focus();
+    };
+  </script>
+</body>
+</html>
